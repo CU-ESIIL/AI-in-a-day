@@ -1,6 +1,6 @@
 # Analysis and Verification of Results (Module 3): Comparison of Related Trainings and Draft Outline
 
-_Draft for working-group review (revision 6, 2026-10-27: updated after the Module 3 meeting. Renamed from "Methods & Results"; former 3a.0 and 3a.1 moved to Module 1; 3a reorganised into chat and IDE mini-modules; R in Positron as the focus. Earlier: 3a/3b split; designed for unequal access in both facilitated and self-study delivery). Scope excludes literature review (Mod 2), disclosure and writing (Mod 4), and ethics (Mod 5)._
+_**Revision 7, 2026-11-11: superseded as the working outline by `mod-03_outline.md`.** This document is kept for the comparison with related trainings, the design rationale, block-level time estimates and sources. Only the header, the decisions log and the E4 hooks wording changed in revision 7; the body below still describes the earlier 3a/3b design. Revision 6 (2026-10-27): updated after the Module 3 meeting. Renamed from "Methods & Results"; former 3a.0 and 3a.1 moved to Module 1; 3a reorganised into chat and IDE mini-modules; R in Positron as the focus. Earlier: 3a/3b split; designed for unequal access in both facilitated and self-study delivery). Scope excludes literature review (Mod 2), disclosure and writing (Mod 4), and ethics (Mod 5)._
 
 _Tool and model details marked † change month to month. They were checked on 2026-10-22, but some come from secondary sources only. Re-verify all † items before each workshop delivery._
 
@@ -79,6 +79,21 @@ Module 3 is now **"Analysis and Verification of Results"**. It assumes learners 
 - **Verification** includes framing the question first, truth checks, subgroup checks and sensitivity checks, plus non-statistical validation.
 - **R in Positron is the focus** for demos and exercises (see "Language and tool focus"). An optional set-up module points to Positron's own documentation, with Codex noted as an alternative. This is pending input from the wider team.
 - **Process:** the outline moves to Google Docs for tracked-change review. The team focuses on 3a.4–3a.7 and adds specific learning activities. Next meeting: 10 November 2026, 2 pm Mountain.
+
+### Decisions from the 2026-11-10 Module 3 meeting (confirmed 2026-11-11)
+- **Concise outline.** Restructure into a short bullet outline (`mod-03_outline.md`), organised as setup → chat → IDE → CLI. Lesson content is written separately. Time estimates stay in this document, not the new outline.
+- **3a and 3b merged** into one module, now that 3a's scope is much smaller.
+- **Core interface: Posit Assistant in Positron (local install).** It isn't clear that free models are available through Posit Assistant†, so **OpenCode** stays in the core as a second harness and as the fallback. Claude Code and other tools are optional instructor demos. Vendor desktop apps and cloud agents are mentioned but get no activities.
+- **Environment:** local Positron; what UCSB's Code Workspace offers (Li to follow up) may change this.
+- **Access:** institutional resource → GitHub Education/Copilot → a low-cost paid tier of Claude or ChatGPT → OpenCode free models. A free option is documented, but a small fee for the lowest paid tier is acceptable. This relaxes the earlier "no-cost path for every activity" principle.
+- **Cloud and national resources** (CyVerse, NSF ACCESS/Jetstream2, Codespaces): leaned away from but not ruled out; kept as a note. The ESIIL tool gives CyVerse access free to ESIIL learners only. The teaching-team-provisioned gateway is dropped.
+- **Git is a prerequisite, including push and pull.** The no-Git fallback is dropped. Version control and other relevant, non-core tools (dev containers, lockfiles, local models, MCP, `testthat`, HPC) are listed as candidates for callout boxes or separate modules.
+- **One shared case study** in session; the dataset is chosen when the lesson content is developed.
+- **Module 1 overlap** (access principles, interface comparison activity, data card): covered in both modules and cross-referenced.
+- **Setup page and a separate tech check** before the workshop.
+- **Verification** follows Carmen's restructure (why bother; strategies discussion; first step; statistical validation; checks in code; AI checking AI) and becomes a procedure used throughout. Assertions (`stopifnot()`) replace `testthat` in the core.
+- **Agent-harness hooks** move into the core (blocking writes to `data/raw/` and `git push`). E3 (HPC) is out of scope; MCP becomes optional.
+- **Next meeting:** 1 December 2026.
 
 ### Language and tool focus
 
@@ -554,7 +569,7 @@ In facilitated delivery, run one or two as electives in a follow-up session. In 
   - Instructions in AGENTS.md are requests the model may ignore. Hooks are enforced by the harness every time.
   - A shared lab template spreads good practice, and it spreads risk too, unless it's reviewed like code.
 - **Activity (terminal path):**
-  1. *Write two hooks:*
+  1. *Write two agent-harness hooks* (not Git hooks; they run inside the coding agent, before or after its tool calls):
      - one that blocks any write to `data/raw/`;
      - one that appends each prompt and the model or version to `prompts/log.md`, which automates the 3b.6 provenance log.
   2. *Test them.* Ask the agent to "clean up" a raw file and confirm the hook stops it.
