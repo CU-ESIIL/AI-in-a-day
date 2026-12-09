@@ -30,23 +30,23 @@ If you update these objectives, please use [Bloom's Taxonomy](https://en.wikiped
 
 How does AI-assisted search differ from traditional keyword search?
 
-In **traditional keyword search**, the user selects keywords, which are then matched (or fuzzy matched) to keywords or content of reference material. For academic searches (e.g., Web of Science, Google Scholar), the reference material typically consists of academic journal articles and books.
+In **traditional keyword search**, the user selects keywords, often combined with Boolean operators (AND, OR, NOT), which are matched against the words in each record such as the title, abstract and author keywords. For academic searches (e.g., Web of Science, Google Scholar), the reference material typically consists of academic journal articles and books. The matching records are then **ranked** by various algorithms (relevance, date, citation count, which may or may not be user-specified). [Ranking](https://scholar.google.com/intl/en/scholar/about.html) is not neutral: highly cited papers, authors, and influential journals rise to the top and results returned may differ based on who is doing the query.
 
 In **AI-assisted search**, you ask a question in natural language, and the tool answers in two steps.
 
-**Step 1: Retrieve.** The tool either answers directly from the model's training data (1), skipping retrieval, or first gathers material in one or more of these ways (2–4):
+A) The tool either answers directly from the model's training data (1), skipping retrieval, or first **retrieves** material in one or more of the following ways (2–4):
 
-1. **The model's training data.** No search happens; the model answers from patterns in the LLM model training data.
-2. **A web search.** The model writes its own search queries, runs them, and reads the results.
-3. **Documents you provide**, e.g., papers you upload.
-4. **Semantic search of a curated database**, such as Semantic Scholar. Your question is converted into an *embedding*, a list of numbers that represents its meaning. The tool then finds papers whose embeddings are closest to it (contrast with keyword search; the specific words you used may not show up anywhere in the paper).
+    1. **The model's training data.** No search happens; the model answers from patterns in the LLM model training data.
+    2. **A web search.** The model writes its own search queries, runs them, and reads the results.
+    3. **Documents you provide**, e.g., papers you upload.
+    4. **Semantic search of a curated database**, such as Semantic Scholar. Your question is converted into an *embedding*, a list of numbers that represents its meaning. The tool then finds papers whose embeddings are closest to it (contrast with keyword search; the specific words you used may not show up anywhere in the paper).
 
-**Step 2: Generate.** An LLM reads your question along with any retrieved material and writes the response. Depending on how you asked, that might be a narrative summary, a table extracting information from each article, a list of articles, or a citation supporting a particular claim. Depending on the particular harness _[TODO: define "harness" and link to the [Glossary](glossary.qmd)]_ used, additional context beyond the user's direct query may be fed to the LLM, such as persistent memory about the user's prior queries or interactions with the model provider, as well as harness-specific (typically proprietary) system prompts and skills.
+B) **Generate.** An LLM reads your question along with any retrieved material and writes the response. Depending on how you asked, that might be a narrative summary, a table extracting information from each article, a list of articles, or a citation supporting a particular claim. Depending on the particular harness _[TODO: define "harness" and link to the [Glossary](glossary.qmd)]_ used, additional context beyond the user's direct query may be fed to the LLM, such as persistent memory about the user's prior queries or interactions with the model provider, as well as harness-specific (typically proprietary) system prompts and skills.
 
 ::: {#fig-search-workflows layout-nrow="2"}
 ![Traditional keyword search](topics/images/mod-02_keyword-search-panel-a.png){#fig-search-keyword fig-alt="Panel A, traditional keyword search: the user selects keywords, which are matched (or fuzzy matched) against reference material such as academic journal articles in Web of Science or Google Scholar, returning a list of matching articles."}
 
-![AI-assisted search](topics/images/mod-02_ai-search-panel-b.svg){#fig-search-ai fig-alt="Panel B, AI-assisted search: the user asks a question in natural language. Option 1 skips retrieval entirely: the model answers from its training data, which is where fabricated references come from. Otherwise, Step 1, Retrieve: the tool gathers material from a web search, documents the user provides, or a semantic search of a curated database using embeddings. Harness context that is often invisible to the user, such as memory and system prompts, shapes both retrieval and generation. Step 2, Generate: an LLM reads the user's question and any retrieved material, and writes a response: a narrative summary, a table, a list of articles, or a citation supporting a claim."}
+![AI-assisted search](topics/images/mod-02_ai-search-panel-b.svg){#fig-search-ai fig-alt="Panel B, AI-assisted search: the user asks a question in natural language. Option 1 skips retrieval entirely: the model answers from its training data, which is where fabricated references come from. Otherwise, in the Retrieve step, the tool gathers material from a web search, documents the user provides, or a semantic search of a curated database using embeddings. Harness context that is often invisible to the user, such as memory and system prompts, shapes both retrieval and generation. In the Generate step, an LLM reads the user's question and any retrieved material, and writes a response: a narrative summary, a table, a list of articles, or a citation supporting a claim."}
 
 Comparison of traditional keyword search and AI-assisted search workflows.
 :::
@@ -107,16 +107,6 @@ Most AI-assisted literature search tools do not meet the reproducibility require
 If you're looking to do a systematic literature review or meta-analysis, stick to traditional keyword search or make sure your AI tool of choice explicitly complies with the [PRISMA 2020 guidelines](https://www.prisma-statement.org/prisma-2020).
 :::
 
-:::{.callout-important icon="false" collapse="false"}
-## {{< fa user-check >}} Verification: Keep a Human in the Loop
-
-Like all AI output, AI summaries and reference lists require verification. A 'real' reference may be irrelevant, or summarized incorrectly (errors of commission). Alternatively, the proprietary algorithms behind AI tools may miss important literature (errors of omission). Some best practices for verification include:
-
-- **Ask for sources.** Prompt the AI tool to provide a DOI for each key claim in its summary.
-- **Check that each reference supports the claim.** Read the full text of the article, not just the abstract.
-- **Ask your (human) collaborators for paper recommendations.** AI can augment, but not replace, human expertise and knowledge of important literature. Humans "thinking outside the box" may recommend seemingly unrelated papers that spark important convergences and new discoveries or approaches.
-:::
-
 :::{.callout-note icon="false" collapse="false"}
 ## {{< fa brain >}} Effects on Learning
 
@@ -129,6 +119,16 @@ _TODO: cross-reference the effects of AI on learning content in [Module 1](mod-0
 
 It is important to recognize that AI-assisted research and literature review consists of many tools, and there is not a one-size-fits-all solution. Recognizing the costs and benefits of AI-assisted research, we have generally found that using AI assistants for **discovery** of papers is more reliable than using AI assistants for **summarization** of papers. Your mileage may vary. In the exercises below, we will explore both use cases.
 
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa user-check >}} Verification: Keep a Human in the Loop
+
+Like all AI output, AI summaries and reference lists require verification. A 'real' reference may be irrelevant, or summarized incorrectly (errors of commission). Alternatively, the proprietary algorithms behind AI tools may miss important literature (errors of omission). Some best practices for verification include:
+
+- **Ask for sources.** Prompt the AI tool to provide a DOI for each key claim in its summary.
+- **Check that each reference supports the claim.** Read the full text of the article, not just the abstract.
+- **Ask your (human) collaborators for paper recommendations.** AI can augment, but not replace, human expertise and knowledge of important literature. Humans "thinking outside the box" may recommend seemingly unrelated papers that spark important convergences and new discoveries or approaches.
+:::
 
 :::{.callout-warning icon="false" collapse="false"}
 ## {{< fa rocket >}} Activity
@@ -185,4 +185,10 @@ Compare the results:
 - Your university library may have a guide to AI-assisted literature review tools. For example, see [Duke University Libraries](https://guides.library.duke.edu/litreviews/AI).
 - Blogs, such as [PhD Scholar Desk](https://phdscholarsdesk.com/ai-tools-transforming-literature-review-writing/) and [The Researcher's Field Guide](https://manuelgarcia.info/guides/research/guide/ai-research-paper-summary-qualifications) also provide some useful advice.
 
+:::
+
+:::{.callout-note icon="false"}
+## {{< fa robot >}} GenAI Disclosure
+
+GenAI assistance (Claude Code v2.1.341, using Claude Opus 5.5; Anthropic) was used for the layout, formatting, review, and citation checking of this topic.
 :::

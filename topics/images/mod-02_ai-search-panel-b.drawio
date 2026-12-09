@@ -18,16 +18,16 @@
           <mxGeometry x="40" y="285" width="140" height="100" as="geometry" />
         </mxCell>
 
-        <!-- Option 1: no retrieval (bypasses Step 1) -->
-        <mxCell id="src1" value="&lt;b&gt;The model's training data&lt;/b&gt;&lt;br&gt;Skips Step 1: the model answers from patterns learned during training. This is where fabricated references come from." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6A3FA0;dashed=1;align=left;spacingLeft=52;spacingRight=8;fontSize=12;" vertex="1" parent="1">
+        <!-- Option 1: no retrieval (bypasses Retrieve) -->
+        <mxCell id="src1" value="&lt;b&gt;The model's training data&lt;/b&gt;&lt;br&gt;Skips retrieval: the model answers from patterns learned during training. This is where fabricated references come from." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6A3FA0;dashed=1;align=left;spacingLeft=52;spacingRight=8;fontSize=12;" vertex="1" parent="1">
           <mxGeometry x="240" y="85" width="400" height="95" as="geometry" />
         </mxCell>
         <mxCell id="b1" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6A3FA0;strokeColor=none;fontColor=#FFFFFF;fontStyle=1;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="252" y="117" width="30" height="30" as="geometry" />
         </mxCell>
 
-        <!-- Step 1: Retrieve -->
-        <mxCell id="step1" value="&lt;b&gt;Step 1: Retrieve&lt;/b&gt;&lt;br&gt;&lt;i&gt;Gather material from one or more sources&lt;/i&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#EDE4F7;strokeColor=#7E57C2;verticalAlign=top;spacingTop=8;fontSize=15;" vertex="1" parent="1">
+        <!-- Retrieve -->
+        <mxCell id="step1" value="&lt;b&gt;Retrieve&lt;/b&gt;&lt;br&gt;&lt;i&gt;Gather material from one or more sources&lt;/i&gt;" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#EDE4F7;strokeColor=#7E57C2;verticalAlign=top;spacingTop=8;fontSize=15;" vertex="1" parent="1">
           <mxGeometry x="220" y="200" width="440" height="390" as="geometry" />
         </mxCell>
 
@@ -52,8 +52,8 @@
           <mxGeometry x="252" y="502" width="30" height="30" as="geometry" />
         </mxCell>
 
-        <!-- Step 2: Generate -->
-        <mxCell id="step2" value="&lt;b&gt;Step 2: Generate&lt;/b&gt;&lt;br&gt;An LLM reads your question along with any retrieved material and writes the response." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5F5;strokeColor=#6A3FA0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+        <!-- Generate -->
+        <mxCell id="step2" value="&lt;b&gt;Generate&lt;/b&gt;&lt;br&gt;An LLM reads your question along with any retrieved material and writes the response." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5F5;strokeColor=#6A3FA0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
           <mxGeometry x="700" y="280" width="180" height="120" as="geometry" />
         </mxCell>
 
@@ -96,7 +96,7 @@
         <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#9E9E9E;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.8205;entryDx=0;entryDy=0;" edge="1" parent="1" source="harness" target="step1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <!-- Option 1 bypass: User -> training data -> Generate (skipping Step 1) -->
+        <!-- Option 1 bypass: User -> training data -> Generate (skipping Retrieve) -->
         <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#6A3FA0;strokeWidth=2;dashed=1;endArrow=block;endFill=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="src1">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
