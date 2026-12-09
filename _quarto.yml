@@ -4,6 +4,8 @@ project:
   output-dir: docs
   render:
     - "*.qmd"
+  resources:
+    - "topics/embeds/*.html"
 
 execute: 
   freeze: auto
