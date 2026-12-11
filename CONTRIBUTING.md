@@ -48,6 +48,8 @@ quarto preview
 git push
 ```
 
-8. On [GitHub](https://github.com/CU-ESIIL/AI-in-a-day), click the large button in the bar that says "Open a pull request"
+8. On [GitHub](https://github.com/CU-ESIIL/AI-in-a-day), click the large button labeled "Compare & pull request"
+
+_You may need to refresh your GitHub page for it to appear_
 
 9. Notify your sub-team leader to review your changes and give you feedback and/or merge the PR
