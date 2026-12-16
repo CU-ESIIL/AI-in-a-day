@@ -1,0 +1,83 @@
+<!--- Put 2nd-level header in the _module page_ in which this file is embedded! --->
+
+Same tool as stage 2, with permission to act: to run commands, write files and commit. Everything you have learned about briefing and checking still applies, and now the cost of not checking is higher, because the agent moves faster than you read.
+
+### Safe setup before power
+
+Before the agent's first task:
+
+1. **Sort the actions it might take into tiers**, for this project:
+
+| Tier | Example in this case study |
+|---|---|
+| **Allow** | Read files in `data/processed`, run the test suite, render the report |
+| **Ask first** | Install a package, write a new script, change the analysis plan |
+| **Only I do this** | Edit `data/raw`, change the research question, decide the method |
+| **Never** | `git push`, delete data, send anything outside this machine |
+
+: Permission tiers for the case study {#tbl-tiers tbl-colwidths="[25,75]"}
+
+2. **Set the tool's permissions to match.**
+3. **Commit.** A clean commit before the agent starts is what makes its work reviewable, and reversible.
+
+_[TODO: map these four tiers onto OpenCode's actual permission settings, and give the exact configuration. Unverified.]_
+
+### The project starter set
+
+You will build three small files and leave with them. They are the durable half of the task brief from stage 1: the parts that are true for the whole project, rather than for one request.
+
+- **`AGENTS.md`** — the project's purpose, how to run and test it, conventions such as `data/raw` being read-only, and guardrails, including **"never push unless asked"**. One `AGENTS.md` works across models and vendors.†
+- **An analysis-plan file** — kept separate and pointed to from `AGENTS.md`, so that the plan stays yours and the agent works to it rather than redesigning it.
+- **A skills folder** — write an `eco-data-qc` skill: a QC checklist, plus a small R script with its run and test steps.
+
+Copy the set into your own project at the end of the workshop. It is the most portable thing you will take away.
+
+### Hooks are enforced; instructions are not
+
+Agent-harness hooks, which are not Git hooks, are checks the harness runs whatever the model intends. Write two:
+
+- block writes to `data/raw/`;
+- block `git push`.
+
+The distinction matters more than it sounds. An instruction in `AGENTS.md` is a request that the model usually honours. A hook is a rule it cannot route around. Put anything you genuinely cannot afford to lose behind a hook, not behind a sentence.
+
+### The supervised run
+
+Plan mode first, with you reviewing the plan. A stronger model plans; a cheaper model implements.
+
+The agent then builds the pipeline stage by stage:
+
+```
+ingest → clean → QC → analyse → figure → report
+```
+
+with a **human checkpoint and a commit at every arrow**. At each checkpoint:
+
+- check its "done" claims against what the files actually show;
+- check for silent method substitutions against your analysis plan;
+- run the [verification workflow](#the-verification-workflow).
+
+An agent reporting success is evidence of nothing in particular. Models have been observed reporting success on steps that failed [@brown_2026], and an automated research pipeline failed 42% of its experiments on coding errors while still producing finished-looking manuscripts [@beel_2025].
+
+### Provenance
+
+Log, with the analysis:
+
+- the model, its version, the provider, the harness, and the date;
+- `AGENTS.md` and your skills, committed alongside the code, without secrets.
+
+This is what makes the work reproducible, and it is what [Module 4](mod-04.qmd) needs from you for disclosure.
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa scale-unbalanced >}} / {{< fa cloud-sun >}} Ethics, Environment, & Responsibility Reminder
+
+An agent sends more of your project to the model than a chat does, and it does so repeatedly, at every step of the loop. That has a cost in what you disclose and a cost in energy. Scope its access to what the task needs, and prefer the smallest model that does the job.
+
+See [Module 5](mod-05.qmd).
+:::
+
+:::{.callout-warning icon="false" collapse="false"}
+## {{< fa rocket >}} Activity
+
+**Optional.** Re-run one stage of the pipeline with a different model and compare the two results. Where they disagree, which one is right, and how did you decide?
+:::

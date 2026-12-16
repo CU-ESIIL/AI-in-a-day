@@ -5,3 +5,123 @@
   journal = {MIT News},
   url = {https://news.mit.edu/2025/explained-generative-ai-environmental-impact-0117}
 }
+
+% ---------------------------------------------------------------------------
+% Added 2026-12-16. Every entry below was checked against the primary source
+% on that date. Reuse terms and verification notes, including two corrections
+% to how these are summarised elsewhere, are in
+% _unrendered/mod-03_sources-and-licences.md. Unused entries do not render.
+% ---------------------------------------------------------------------------
+
+% Core source for the module. Licence not stated: ideas only, re-expressed,
+% cited as further reading. Never quote, adapt or reuse its figures.
+@book{brown_2026,
+  title = {{AI} Assistants for Scientific Coding},
+  author = {Brown, Christopher J},
+  year = 2026,
+  publisher = {Seascape Models},
+  url = {https://www.seascapemodels.org/AI-assistants-for-scientific-coding/},
+  note = {Online book, updated periodically. Accessed 2026-12-16}
+}
+
+% Verification: why a model cannot be its own checker. Keyed to distinguish it
+% from huang_2024 in references/mod-02_refs.bib, a different Huang.
+@inproceedings{huang_2024_selfcorrection,
+  title = {Large Language Models Cannot Self-Correct Reasoning Yet},
+  author = {Huang, Jie and Chen, Xinyun and Mishra, Swaroop and Zheng, Huaixiu Steven and Yu, Adams Wei and Song, Xinying and Zhou, Denny},
+  year = 2024,
+  booktitle = {International Conference on Learning Representations ({ICLR} 2024)},
+  eprint = {2310.01798},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2310.01798},
+  note = {In reasoning, models struggle to self-correct without external feedback, and performance sometimes degrades after self-correction}
+}
+
+% The counterweight to huang_2024_selfcorrection: self-feedback does help on
+% some tasks. Cite the two together or neither.
+@misc{madaan_2023,
+  title = {{Self-Refine}: Iterative Refinement with Self-Feedback},
+  author = {Madaan, Aman and Tandon, Niket and Gupta, Prakhar and Hallinan, Skyler and Gao, Luyu and Wiegreffe, Sarah and Alon, Uri and Dziri, Nouha and Prabhumoye, Shrimai and Yang, Yiming and Gupta, Shashank and Majumder, Bodhisattwa Prasad and Hermann, Katherine and Welleck, Sean and Yazdanbakhsh, Amir and Clark, Peter},
+  year = 2023,
+  eprint = {2303.17651},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2303.17651},
+  note = {About 20\% absolute improvement on average across seven tasks}
+}
+
+% Evaluation on more than one axis: accuracy, robustness and efficiency trade
+% off against each other.
+@article{liang_2023_helm,
+  title = {Holistic Evaluation of Language Models},
+  author = {Liang, Percy and Bommasani, Rishi and Lee, Tony and Tsipras, Dimitris and others},
+  year = 2023,
+  journal = {Transactions on Machine Learning Research},
+  eprint = {2211.09110},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2211.09110}
+}
+
+% Measured against perceived productivity. Scope: experienced contributors on
+% large, mature repositories. Cite with metr_2026.
+@misc{becker_2025,
+  title = {Measuring the Impact of Early-2025 {AI} on Experienced Open-Source Developer Productivity},
+  author = {Becker, Joel and Rush, Nate and Barnes, Elizabeth and Rein, David},
+  year = 2025,
+  eprint = {2507.09089},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2507.09089},
+  note = {Developers took 19\% longer with AI tools, having expected a 24\% speed-up and believing afterwards they had been 20\% faster}
+}
+
+% The follow-up. It reports that METR's NEW experiment gives an unreliable
+% signal; it does not withdraw becker_2025.
+@misc{metr_2026,
+  title = {We Are Changing Our Developer Productivity Experiment Design},
+  author = {Becker, Joel and Rush, Nate and Cunningham, Tom and Rein, David and Mahamud, Khalid},
+  year = 2026,
+  howpublished = {{METR} blog},
+  url = {https://metr.org/blog/2026-02-24-uplift-update/},
+  note = {Published 2026-02-24. Accessed 2026-12-16}
+}
+
+@misc{lu_2024,
+  title = {The {AI} Scientist: Towards Fully Automated Open-Ended Scientific Discovery},
+  author = {Lu, Chris and Lu, Cong and Lange, Robert Tjarko and Foerster, Jakob and Clune, Jeff and Ha, David},
+  year = 2024,
+  eprint = {2408.06292},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2408.06292}
+}
+
+% Independent evaluation of lu_2024: automated research fails most often at
+% the coding step. DOI omitted pending confirmation (see the sources note).
+@article{beel_2025,
+  title = {Evaluating Sakana's {AI} Scientist: Bold Claims, Mixed Results, and a Promising Future?},
+  author = {Beel, Joeran and Kan, Min-Yen and Baumgart, Moritz},
+  year = 2025,
+  journal = {{SIGIR} Forum},
+  eprint = {2502.14297},
+  archiveprefix = {arXiv},
+  url = {https://arxiv.org/abs/2502.14297},
+  note = {42\% of experiments failed on coding errors; some papers contained hallucinated numerical results}
+}
+
+% CC BY 4.0. May be adapted with credit and a statement of changes.
+@misc{carc_2026,
+  title = {{AI} Automation and Agents},
+  author = {{Center for Advanced Research Computing, University of New Mexico}},
+  year = 2026,
+  howpublished = {Course site},
+  url = {https://tyson-swetnam.github.io/AI-Automation-and-Agents/},
+  note = {Developed at the Arizona Institute for Artificial Intelligence, University of Arizona. Licensed CC BY 4.0. Accessed 2026-12-16}
+}
+
+% CC BY 4.0. Source of the research-lifecycle table and the evidence summary.
+@misc{swetnam_2026,
+  title = {Guest Lecture: Agentic {AI} for Engineering Research},
+  author = {Swetnam, Tyson L},
+  year = 2026,
+  howpublished = {{AI} Automation and Agents, University of New Mexico},
+  url = {https://tyson-swetnam.github.io/AI-Automation-and-Agents/guest-lectures/agentic-ai-for-engineering-research/},
+  note = {Published 2026-11-27. Licensed CC BY 4.0. Accessed 2026-12-16}
+}

@@ -1,31 +1,81 @@
 ---
-title: "Methods, Analysis, and Interpretation of Results"
-bibliography: 
+title: "Analysis and Verification of Results"
+bibliography:
     - references/mod-03_refs.bib
 ---
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa person-digging >}} Draft for committee review
+
+This page is a **first draft**, built on 2026-12-16 from revision 3 of the Module 3 outline. It is here to be read and marked up, not to be published.
+
+What is deliberately unfinished:
+
+- the **case-study dataset** is not chosen, so every example names a placeholder;
+- the **reference values** for known-answer testing do not exist yet;
+- **OpenCode's behaviour in all three stages is unverified**, and the module's structure rests on it;
+- items marked _[TODO]_ need an author, a decision, or a source.
+
+The page title follows the outline. Note that the sidebar still reads "3.  Methods & Results" and that the three names for this module have not been reconciled: a team decision, since the sidebar lives in shared configuration.
+:::
 
 ## {{< fa compass >}} Roadmap
 
 _Include copy of NE's diagram for how AIIAD relates to the broader scientific process with special emphasis on the part(s) that are related to this module._
 
+_[TODO: the team is deciding whether to adapt the research-lifecycle table from the UNM CARC course [@swetnam_2026], which is CC BY 4.0, as the basis for this diagram. It maps what an agent can do and what a human must check across literature, data, code, analysis, writing and review. If we adapt it, this page must carry the attribution line and say what we changed.]_
+
 :::{.callout-caution icon="false" collapse="false"}
 ## {{< fa brain >}} Learning Objectives
 
-### {{< fa person-digging >}} These LOs are Under Construction!
-
 After working through this lesson, you will be able to:
 
-- Explain the ways in which AI can intersect with core data science principles
-- Practice using AI to review quality and troubleshoot errors from user-generated code
-- Explain how to code with an AI assistant using a "plan, generate, evaluate, revise" loop
-- Create a multi-step data analysis workflow using agentic tools
-
-<!---
-If you update these objectives, please use [Bloom's Taxonomy](https://en.wikipedia.org/wiki/Bloom%27s_taxonomy) verbs!
---->
+- **Write** a task brief, grounded in an analysis plan, that gets AI to draft reproducible analysis code rather than results
+- **Choose** a way of working with AI, whether chat, alongside your code, or agent, based on what each can see and do with your code and data
+- **Verify** AI-assisted analyses with a repeatable workflow: expectations, known-answer tests, method checks, and checks written into the code
+- **Configure** an agent with AGENTS.md, skills, permissions and harness hooks, and **supervise** a multi-step analysis with it
+- **Limit** what you share with AI tools, and **document** AI-assisted work so that it can be reproduced
 
 :::
 
-## Topic Title 1
+## How this module is organised
 
-{{< include topics/mod-0x_content-description.qmd >}}
+You will work through one shared ecological case study and then apply the same workflow to your own project. The module teaches you to use AI to **assist with data analysis**: drafting and revising analysis code, comparing candidate methods, and suggesting and running checks. It does not cover choosing your research methods, collecting data, or handing a dataset to an AI and accepting whatever comes back. R is the focus.
+
+The three working stages differ in **what the tool can see and what it can do**, not in which product you buy.
+
+| Stage | What it sees | What it can do |
+|---|---|---|
+| Chat | only what you paste | returns text; you run everything yourself |
+| Alongside your code | the files and session you open to it | proposes edits; you apply and run them |
+| Agent | the project, plus the tools you permit | acts: runs commands, writes files, commits |
+
+: The three stages, by access {#tbl-stages tbl-colwidths="[22,38,40]"}
+
+We use **one tool across all three stages, OpenCode**, so that the stages differ by access rather than by product, and so that setup and support stay manageable. The access ladder in the next section decides which *model* OpenCode talks to, which is how the module stays usable whatever your level of access.
+
+Verification is not a stage. It is a workflow you apply inside stages 2 and 4, and the thing we most want you to take away.
+
+## Before you start: setup and access
+
+{{< include topics/_mod-03_setup.qmd >}}
+
+## 1. Chat
+
+{{< include topics/_mod-03_chat.qmd >}}
+
+## 2. Working alongside your code
+
+{{< include topics/_mod-03_alongside.qmd >}}
+
+## 3. Verify before you trust
+
+{{< include topics/_mod-03_verify.qmd >}}
+
+## 4. Agent: a supervised, multi-step analysis
+
+{{< include topics/_mod-03_agent.qmd >}}
+
+## Wrap-up
+
+{{< include topics/_mod-03_wrapup.qmd >}}

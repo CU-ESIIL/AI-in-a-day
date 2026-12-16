@@ -1,0 +1,56 @@
+<!--- Put 2nd-level header in the _module page_ in which this file is embedded! --->
+
+Setup is a prerequisite, not a lesson. Work through this page **before** the workshop, and come to the tech-check session with it done.
+
+### Prerequisites
+
+- **Git basics:** init, commit, diff, revert, push and pull. You do not need the command line for these; the panes built into Positron, RStudio and VS Code are enough, as is GitHub Desktop.
+- **A GitHub account.**
+
+### Install
+
+| What | Why you need it |
+|---|---|
+| **R** | You run every analysis yourself. The AI drafts code; it does not compute your results. |
+| **An editor** | Positron is recommended. The editor you already use is fine. |
+| **OpenCode** | The AI tool used in all three stages of this module. |
+
+: What to install {#tbl-install tbl-colwidths="[28,72]"}
+
+Posit Assistant in Positron is an **alternative** for stage 2 and is not required. If you already have it, you may use it instead; the practices in stage 2 do not change.
+
+_[TODO: link the installation instructions for each tool once the team has confirmed which versions we support, and decide whether we write our own setup page or point to the vendors' own documentation.]_
+
+### Model access
+
+OpenCode is the tool. The model it talks to is a separate choice, and that is where access differs most between participants. Work down this ladder and stop at the first option that applies to you.
+
+1. **An institutional resource**, such as an enterprise AI service or a campus gateway.
+2. **GitHub Education or Copilot.**
+3. **A low-cost paid tier** of Claude or ChatGPT. A small expense, and acceptable for this workshop.
+4. **OpenCode's free models.** This is the no-cost path, and it is always available.
+
+Every activity in this module works on option 4. Where a more capable model makes a real difference, such as planning an analysis, the text says so.
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa scale-unbalanced >}} / {{< fa cloud-sun >}} Ethics, Environment, & Responsibility Reminder
+
+**Free is not the same as private.** A free tier often pays for itself with your data: check each service's data-use settings before you send anything, and assume the default is not the one you want. Which data you are permitted to send is a separate question again, and it is yours to answer before the workshop, not during it.
+
+This is covered more fully in [Module 1](mod-01.qmd), and the consequences in [Module 5](mod-05.qmd).
+:::
+
+### Tech check
+
+A separate session before the workshop. You confirm two things:
+
+1. a test call to your chosen model **from OpenCode**;
+2. a line of R running in your editor.
+
+If either fails, that is what the session is for. Bring the error message.
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa triangle-exclamation >}} Error!
+
+_[TODO: fill this in from what actually breaks at the tech check. Expected candidates: the CLI is not on the PATH; the tool is installed but not logged in; an API key is set in the wrong shell profile; a free model is rate-limited rather than broken; a corporate proxy blocks the endpoint.]_
+:::

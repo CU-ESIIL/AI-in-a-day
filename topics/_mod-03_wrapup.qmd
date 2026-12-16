@@ -1,0 +1,48 @@
+<!--- Put 2nd-level header in the _module page_ in which this file is embedded! --->
+
+### What to take away
+
+**The one-page verification workflow.** The seven stages from [Section 3](#the-verification-workflow), on a single page you can keep beside you. It is the part of this module that outlives the particular tool we used.
+
+_[TODO: produce the one-page handout, as a PDF for printing and as a section of this page. It must fit on one side.]_
+
+**Your project starter set.** The `AGENTS.md`, the analysis-plan file and the `eco-data-qc` skill you built in stage 4, ready to copy into your own repository.
+
+### Take it to your own project
+
+Before you leave, write down:
+
+- which **access option** you will use, from the ladder in the setup section;
+- which of **your** data it is approved for, and which it is not;
+- the **first analysis** you will try this on, and the known answer you will test it against.
+
+If you cannot name a known answer, that is the first thing to build, not a reason to skip the check.
+
+:::{.callout-tip icon="false" collapse="false"}
+## {{< fa users >}} Reflection Prompt
+
+**What did the AI get wrong today, and how did you catch it?**
+
+Compare with the person next to you. Did you catch it at the same stage of the workflow? Would your checks have caught theirs?
+:::
+
+### Where this goes next
+
+- [Module 4](mod-04.qmd) takes the provenance you logged and turns it into disclosure: what to say, and where, about the AI involved in your analysis.
+- [Module 5](mod-05.qmd) takes up the responsibilities that the checks in this module cannot discharge for you.
+
+### Optional extensions
+
+Not core, and not covered in the workshop day. They are here for anyone who wants to go further.
+
+| | Extension |
+|---|---|
+| **E1** | LLMs as part of the method: validating a model used as a measurement instrument |
+| **E2** | Evaluating models on your own task |
+| **E4** | More hooks, and a shareable lab configuration (advanced) |
+| **E5** | Building a minimal agent by hand |
+| **E6** | Critically evaluating claims made about AI coding |
+
+: Optional extensions {#tbl-extensions tbl-colwidths="[10,90]"}
+
+_[TODO: E3 was dropped (HPC and open-weight model serving, now out of scope) and E6 exists as a standalone draft exercise built around a published manifesto. Decide which of these we write up for the site and which stay as instructor notes. MCP servers and connectors were also moved out of the core.]_

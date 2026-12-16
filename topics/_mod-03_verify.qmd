@@ -1,0 +1,111 @@
+<!--- Put 2nd-level header in the _module page_ in which this file is embedded! --->
+
+This section is used inside stages 2 and 4, and it is what we most want you to take away. It is a **workflow**, not a checklist: the order matters, because each stage is cheaper than the one after it and rules out a different kind of error.
+
+### Why bother
+
+Three independent lines of evidence. None of them is an argument against using AI. Together they say that the checking is the part you cannot delegate.
+
+**AI-written analyses fail, and they fail quietly.** In controlled tests on ecological analyses, even strong models rarely produce a fully correct analysis, sometimes switch methods without saying so, and sometimes report success on steps that failed [@brown_2026]. An independent evaluation of an automated research pipeline found that 42% of its experiments failed on coding errors, and that some of its papers contained hallucinated numerical results [@beel_2025; @lu_2024].
+
+**A model cannot reliably check itself.** On reasoning tasks, models struggle to correct their own answers without external feedback, and their performance sometimes degrades after they try [@huang_2024_selfcorrection]. Self-critique is not useless: across seven tasks it improved results by roughly 20% absolute on average [@madaan_2023]. The lesson is not that self-review never works. It is that the check has to come from **outside** the model, which is what the workflow below supplies.
+
+**Speed is easy to misjudge.** Experienced developers took 19% longer to complete tasks with early-2025 AI tools, having expected a 24% speed-up and still believing afterwards that they had been 20% faster [@becker_2025]. That study covers experienced contributors working on large repositories they know well, which is close to a researcher working in a long-running analysis project. A later note from the same group reports that its newer experiment gives an unreliable signal; it does not withdraw the 2025 result [@metr_2026].
+
+:::{.callout-warning icon="false" collapse="false"}
+## {{< fa rocket >}} Activity
+
+**Before you read the workflow.** In groups, propose how you would check an AI-written analysis that you did not write yourself. Keep your list. Compare it with the seven stages below: what did you have that we do not, and what did we have that you did not?
+:::
+
+### The verification workflow
+
+Seven stages, in order. Drafted from Li Kui's list of checks (2026-12-01) and used throughout the rest of the module.
+
+#### 1. Before you run
+
+- Frame your expectations: direction, magnitude, sample sizes. Write them down, so that you cannot revise them afterwards.
+- Confirm that you can say what the code does, line by line. If you cannot, ask for an explanation before you run it.
+- Verify the input: structure, data types, units.
+
+#### 2. Run and read
+
+- No errors or warnings that you cannot explain.
+- No records lost or duplicated without your intending it: check row counts at each stage.
+- Missing values, zeros and other edge cases behave the way you intended.
+
+:::{.callout-warning icon="false" collapse="false"}
+## {{< fa rocket >}} Activity
+
+Find the **planted bug** in the supplied script. It is plausible, not obvious.
+
+_[TODO: write the script with one planted, realistic bug. Candidates from the outline: NA treated as zero in a count, or grouping at the wrong level of a nested design.]_
+:::
+
+#### 3. Test against known answers
+
+- Predict the result, then run on a small toy table where you can work the answer out by hand.
+- Run on the **prepared sample dataset**, supplied with reference values that the authors and instructors have computed and checked in advance.
+- Compare with independent values: published figures, a colleague's result, a previous analysis.
+
+_[TODO: the reference values do not exist yet. They depend on the case-study dataset being chosen, and this stage does not work without them. Needs an owner.]_
+
+#### 4. Check the method, not just the code
+
+Code that runs is not a method that holds.
+
+- Scientific and statistical assumptions.
+- Subgroup and sensitivity checks.
+- Non-statistical checks: data integrity, visual inspection, domain plausibility.
+
+:::{.callout-warning icon="false" collapse="false"}
+## {{< fa rocket >}} Activity
+
+Critique the method the AI chose: statistical assumptions, distribution family, random effects, autocorrelation, diagnostics. Would you have chosen it? Would you defend it to a reviewer?
+:::
+
+#### 5. Write the checks into the code
+
+A check you run once is a check you will not run again.
+
+- Turn your expected values into assertions that stop the script. Base R `stopifnot()` is enough; data-validation packages are optional.
+- Add checks that need no known answer: shuffle the rows, permute the response, fit the same model with two packages, add a decoy group.
+
+#### 6. Test robustness, and cross-check
+
+- Modify the inputs and see whether the result moves the way it should.
+- Compare alternative implementations.
+- Cross-check with a second model. See below.
+- Independently verify the results you are going to report.
+
+#### 7. Safety and reproducibility
+
+- No destructive operations, and no secrets in the code or in the history.
+- Dependencies documented and the environment recorded.
+- Provenance logged. See [stage 4](#agent-a-supervised-multi-step-analysis).
+
+### Cross-checking with a second model
+
+**A recommended practice, not a required one.** It costs a second run, and it is the strongest check available when there is no known answer.
+
+- A fresh session, or a different model, reviews the code. **A clean review is not proof.**
+- **Keep the checker independent.** The value of a second model is the *external* feedback, which is exactly what a model reviewing its own work lacks [@huang_2024_selfcorrection]. A second session inside the same project gives much of that away: it can read the same files, the same `AGENTS.md`, the same comments, and whatever memory the tool has kept. To make it a real check, give it only the analysis plan and the output, in a fresh folder, and use a different model or vendor where you can.
+- **Re-implement from the plan, in another language.** Have a second model implement the same analysis plan in a different language, R to Python or the reverse, working from the plan alone and never seeing the original code. Then compare the answers. You do not need to read the second language to compare results.
+- **Confirm that suggested packages exist.** Models invent plausible package names, and attackers register them. This is called slopsquatting.
+- **When debugging, ask for an explanation, not just a fix.** Share a minimal reproducible example and make the model tell you what went wrong.
+
+_[TODO: the published finding covers self-correction by a single model. How much a second session retains from the first is tool-specific; confirm it in the tool we teach before we present this as settled. Raised by Sarah Elmendorf, 2026-11-11. The re-implementation check comes from the trustworthy AI workshop, also via Sarah; the team has not yet tried it.]_
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa user-check >}} Verification: keep a human in the loop
+
+Every stage above produces evidence. None of it produces a guarantee. You remain responsible for the analysis you publish, including the parts an AI wrote and the parts it checked.
+
+:::
+
+:::{.callout-note icon="false" collapse="false"}
+## {{< fa book-bookmark >}} Further Reading
+
+- Chris Brown, [*AI Assistants for Scientific Coding*](https://www.seascapemodels.org/AI-assistants-for-scientific-coding/) [@brown_2026]. An online book for a one-day workshop, written for ecologists working in R, with chapters on selecting a statistical approach, tests and checks, and known-answer testing. The verification ideas in this section are indebted to it.
+- Jie Huang and colleagues, ["Large Language Models Cannot Self-Correct Reasoning Yet"](https://arxiv.org/abs/2310.01798) [@huang_2024_selfcorrection], and Aman Madaan and colleagues, ["Self-Refine"](https://arxiv.org/abs/2303.17651) [@madaan_2023]. Read together: the first explains why your checker must be external, the second why self-critique is still worth something.
+:::

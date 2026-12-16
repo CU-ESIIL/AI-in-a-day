@@ -1,0 +1,66 @@
+<!--- Put 2nd-level header in the _module page_ in which this file is embedded! --->
+
+Now we open the project to the tool. The same model, the same kind of request, but it can read your files instead of relying on what you remembered to paste.
+
+**The tool:** OpenCode, opened in the case-study project.† Posit Assistant in Positron is an alternative that covers the same ground, and nothing in this section changes if you use it.
+
+_[TODO († ): verify OpenCode in this mode before delivery, specifically how it is opened against a project and what it reads by default. The structure of this module depends on it.]_
+
+### What the tool can see
+
+More than the chat, and possibly more than you intended:
+
+- the files you open to it, and the structure of the project;
+- whatever you paste from your R session.
+
+So:
+
+- **close sensitive files** before you start;
+- **keep secrets in `.Renviron`**, never in a script;
+- **keep sensitive data outside the project folder** entirely, rather than trusting yourself to avoid it.
+
+### Read every suggestion, and every diff
+
+Inline completion is the easiest thing in this module to accept without reading. It arrives already written, in the right place, in your own style. That is exactly what makes it dangerous.
+
+Read the diff before you accept it. If you cannot say what a line does, that is a question for the model, not a line to accept.
+
+### Revise in small steps
+
+Take the case-study script and improve it the way you would with a careful collaborator:
+
+1. plan three to five specific fixes;
+2. apply **one**;
+3. run it, and re-run your checks;
+4. commit;
+5. then the next.
+
+This is the same discipline as stage 1, with the difference that the tool can now see the file it is changing, so your request can be shorter and its answer should be better grounded.
+
+:::{.callout-warning icon="false" collapse="false"}
+## {{< fa rocket >}} Activity
+
+:::{.panel-tabset}
+### Repeat yourself
+
+Give the tool the same request you gave the chat in stage 1.
+
+### Compare
+
+Put the two answers side by side.
+
+- What did it get right **only** because it could see the data and the code?
+- What did it still get wrong?
+- Which parts of your task brief did you no longer need to write out, and which did you still need?
+
+### Discuss
+
+Access removes some of the work of briefing. It does not remove the briefing, and it does not remove the checking.
+:::
+:::
+
+:::{.callout-important icon="false" collapse="false"}
+## {{< fa triangle-exclamation >}} Error!
+
+_[TODO: collect the real failure modes from a pilot run. Expected candidates: the assistant edits a file you did not have open and you miss it in the diff; it silently rewrites a section of the script you had already fixed; it reads a stale version of an object from the session rather than the file.]_
+:::

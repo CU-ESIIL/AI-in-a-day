@@ -1,0 +1,115 @@
+<!--- Put 2nd-level header in the _module page_ in which this file is embedded! --->
+
+We begin in a plain web chat, which can see nothing except what you paste. That limit is the lesson: it forces you to say what you mean, and it makes the gap between a vague request and a usable one obvious.
+
+### What a chat cannot do for you
+
+:::{.callout-warning icon="false" collapse="false"}
+## {{< fa rocket >}} Activity
+
+:::{.panel-tabset}
+### Ask
+
+Take the public toy dataset provided and ask a web chat to analyse it and plot the result. Let it compute the answer for you.
+
+_[TODO: name the toy dataset. It must be public, small, and not the case-study dataset.]_
+
+### Then ask it this
+
+- Can you run this again next month and get the same thing?
+- Can you see what it actually did to the data?
+- Can you put it under version control?
+- Could you hand this to a reviewer?
+
+### Discuss
+
+The answer to all four is no. Results computed inside a chat cannot be rerun, inspected or versioned, and uploading your data may breach the terms you hold it under.
+
+This is the rule the whole module is built on: **ask for code you run yourself, not for results the chat computed.**
+:::
+:::
+
+### Cold-read test
+
+Before you learn to write a good request, find out what a bad one costs.
+
+Give a deliberately vague request to a **fresh** session, such as "make a plot of the salamander data", and read what it assumes: which column is the response, how missing values are treated, what counts as a group, which test is appropriate. Write the assumptions down.
+
+Those assumptions are the specification you did not give it. Everything in the rest of this section is about supplying them on purpose.
+
+### Plan before prompting
+
+State your question, your data and your intended analysis in two or three sentences, **before** you open the chat.
+
+The AI implements and checks your plan. It does not choose your research design. Models are noticeably less reliable at selecting a statistical approach than at writing the code for one, and they tend to default to the most familiar method [@brown_2026].
+
+### The task brief
+
+A good prompt reads like a brief you could hand to a capable colleague who has not seen your conversation. It covers:
+
+| Part | What goes in it |
+|---|---|
+| **Goal** | What you want and why, in one or two sentences, tied to your analysis plan. |
+| **Context** | A short description of the data, the relevant files, the R packages in play. |
+| **Limits** | What must not change, what to avoid, which data the AI may and may not use. |
+| **Inputs** | The specific files, objects or error messages to work from. |
+| **Output** | The form you want back: a function, a plan, a diff, a short explanation. |
+| **Example** | One small worked case, where the expected behaviour is easy to get wrong. |
+| **Done when** | How you will check it, ideally a known value or a test you can run. |
+
+: The parts of a task brief {#tbl-brief tbl-colwidths="[20,80]"}
+
+Tell the model to **ask clarifying questions rather than assume**. A brief that produces three good questions is working.
+
+_[TODO: insert the worked brief from the case study, and a bad → better → best progression showing how the answer changes.]_
+
+### Describing your data to the model
+
+The model cannot see your dataset unless you show it, and most of the errors in this module trace back to something it assumed because you did not say.
+
+What it needs is short and pasteable: a **working extract of your metadata, written for the model**. Full metadata, such as EML, is the archival record, written for people and repositories. It is usually too long and too formal to paste into a prompt. The extract keeps only what changes the code:
+
+- what one row is, the unit of observation, and what the key columns mean;
+- the type and unit of every variable you use;
+- missing-value codes, and how a zero differs from a missing value;
+- the sampling design, including nesting and repeated measures;
+- known quirks: duplicate records, changed protocols, detection limits, censored values;
+- what the data may be used for: sensitivity, licence, embargo.
+
+::: {.callout-note icon="false" collapse="false"}
+## {{< fa book-bookmark >}} A note on the name
+
+Machine-learning practice calls this a *data card* or *dataset card*. We mention the term only so that you recognise it elsewhere; what matters is the content, not the label.
+
+_[TODO: agree this term and this field list with the Module 1 team. The same artefact appears in both modules and the two must not disagree.]_
+:::
+
+### Analysis requests in three steps
+
+Work in three separate requests, so that the decisions that need a researcher stay with the researcher.
+
+1. **Decide the method.** Your call. If you consult AI here, do it in a separate conversation, before any code exists. Describe the design, paste the short data description, and ask for two or three candidate approaches with their assumptions and what would rule each one out. Expect it to lean towards the most familiar method, and ask for alternatives. Use the most capable model you can reach for this step.
+2. **Plan the implementation.** Ask for a plan and pseudocode first, and ask the model to state its assumptions about the data and the method. Read them against your data description.
+3. **Write the code, one step at a time.**
+
+A step is **one function, or one stage of the pipeline**. Ask for that step only. Run it. Look at what it returns: dimensions, types, a few rows, the count of missing values. Commit. Then ask for the next step.
+
+Do not accept a whole script in one response. An error in step two is easy to find and cheap to fix; the same error buried in a finished script is neither.
+
+Finish by asking: *what would tell us this code is wrong?* You will choose which of those checks to run in [Section 3](#verify-before-you-trust).
+
+### What does the chat see?
+
+Only what you paste. Paste the schema and a few toy rows. Never paste raw sensitive data, credentials or keys.
+
+### Getting the code out of the chat
+
+At this stage you copy code from the chat into your editor and run it there, by hand.
+
+The friction is the point. The chat cannot see whether the code ran, what your data actually look like, or what you changed afterwards. Everything you had to carry across by hand is context the next stage can supply for you.
+
+:::{.callout-tip icon="false" collapse="false"}
+## {{< fa users >}} Reflection Prompt
+
+Compare the assumptions you wrote down in the cold-read test with the brief you ended up writing. Which of them would you have caught by reading the code, and which would have survived into your results?
+:::
